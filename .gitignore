@@ -1,5 +1,7 @@
 
 # Environment variables and secrets
+.env
+.env.*
 !.env.example
 
 # Node.js
@@ -32,6 +34,7 @@ build/
 *.keystore
 
 # IDE
+.vscode/
 .idea/
 *.iml
 
