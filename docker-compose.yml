@@ -1,22 +1,18 @@
 
 services:
-  postgres:
-    image: postgres:16-alpine
-    container_name: efoy-postgres
+  api:
+    build:
+      context: ./services/api
+      dockerfile: Dockerfile
+    container_name: efoy-api
     restart: unless-stopped
+    env_file:
+      - ./services/api/.env
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-efoy_dev}
-      POSTGRES_USER: ${POSTGRES_USER:-efoy_user}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      NODE_ENV: production
+      PORT: 3000
     ports:
-    - "5433:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-efoy_user} -d ${POSTGRES_DB:-efoy_dev}"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
+      - "3000:3000"
 
   redis:
     image: redis:7-alpine
@@ -34,5 +30,4 @@ services:
       retries: 5
 
 volumes:
-  postgres_data:
   redis_data:
